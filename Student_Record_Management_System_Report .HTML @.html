@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Record Management System - Data Structures Project Report</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; line-height: 1.25; color: #111111; margin: 0; padding: 0; }
+  .cover-page { page-break-after: always; padding: 36px 20px; text-align: center; }
+  .uni-title { font-size: 24pt; font-weight: bold; color: #1B4332; margin-bottom: 6px; letter-spacing: 1px; }
+  .doc-type { font-size: 14pt; font-weight: bold; color: #5C2018; margin-bottom: 28px; text-transform: uppercase; }
+  .project-title { font-size: 22pt; font-weight: bold; color: #0F2942; border-top: 2px solid #1B4332; border-bottom: 2px solid #1B4332; padding: 16px 10px; margin: 22px auto; max-width: 90%; }
+  .course-subtitle { font-size: 13pt; font-weight: bold; color: #333333; margin-bottom: 28px; }
+  .meta-table { width: 86%; margin: 20px auto; border-collapse: collapse; text-align: left; }
+  .meta-table th, .meta-table td { border: 1px solid #B0BEC5; padding: 10px 14px; font-size: 11pt; }
+  .meta-table th { background-color: #E8EEF5; color: #0F2942; width: 35%; font-weight: bold; }
+  .meta-table td { background-color: #FFFFFF; color: #111111; }
+  h1 { font-size: 17pt; color: #0F2942; border-bottom: 1.5px solid #2B5B84; padding-bottom: 4px; margin-top: 26px; margin-bottom: 12px; }
+  h2 { font-size: 13.5pt; color: #1B4332; margin-top: 18px; margin-bottom: 8px; }
+  p { margin-top: 0; margin-bottom: 12px; text-align: justify; }
+  ul, ol { margin-top: 6px; margin-bottom: 14px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  table.data-table { width: 100%; border-collapse: collapse; margin-top: 14px; margin-bottom: 18px; }
+  table.data-table th { background-color: #D9E6F2; color: #0F2942; font-weight: bold; border: 1px solid #90A4AE; padding: 9px 10px; text-align: left; font-size: 10.5pt; }
+  table.data-table td { border: 1px solid #B0BEC5; padding: 8px 10px; font-size: 10.5pt; vertical-align: top; }
+  table.data-table tr:nth-child(even) td { background-color: #F7FAFC; }
+  pre { background-color: #F4F6F8; border: 1px solid #CBD5E1; border-radius: 4px; padding: 12px; font-family: "Courier New", Courier, monospace; font-size: 9.2pt; line-height: 1.25; white-space: pre-wrap; word-wrap: break-word; margin-top: 12px; margin-bottom: 18px; }
+  .note-box { background-color: #EDF2F7; border-left: 4px solid #2B5B84; padding: 10px 14px; margin-top: 12px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div class="cover-page">
+  <div class="uni-title">SMI UNIVERSITY</div>
+  <div class="doc-type">Data Structures Project Report</div>
+  <div class="project-title">Student Record Management System</div>
+  <div class="course-subtitle">Course: Data Structures</div>
+  <table class="meta-table">
+    <tr><th>Course Title</th><td>Data Structures</td></tr>
+    <tr><th>Instructor</th><td>Miss Tahira Iftakhar</td></tr>
+    <tr><th>Group Member 1</th><td>Syed Arsalan (BSE-23F-240)</td></tr>
+    <tr><th>Group Member 2</th><td>Sameer Hussain (BSE-23F-260)</td></tr>
+    <tr><th>Group Member 3</th><td>Zeeshan (BSE-23F-208)</td></tr>
+    <tr><th>Implementation Language</th><td>Python (Console Application)</td></tr>
+    <tr><th>Submission Date</th><td>December 2026</td></tr>
+  </table>
+</div>
+<h1>1. Executive Summary &amp; Project Overview</h1>
+<p>The Student Record Management System is a menu-driven console application developed to demonstrate core data structures and search algorithms in a practical academic record-keeping context. It stores student records consisting of a roll number, full name, and grade, and allows users to add new records, display all stored records, search by roll number, and delete records by roll number through a text-based menu interface.</p>
+<p>In this project, a dynamic list serves as the primary sequential container for student objects, paired with a linear search routine for lookup and deletion, along with an index mapping dictionary to track record positions. Together, these components illustrate how sequential storage, linear scanning, and index maintenance behave as dataset size increases.</p>
+<h1>2. Project Objectives &amp; Scope</h1>
+<h2>2.1 Core Objectives</h2>
+<ul>
+  <li>Demonstrate practical application of fundamental data structures—arrays/lists, simple indexing, and linear search—to manage student records.</li>
+  <li>Provide an intuitive console menu supporting add, display, search, and delete operations.</li>
+  <li>Enforce input validation and duplicate roll-number checks to keep stored data consistent.</li>
+  <li>Analyze time and space complexity across all core operations.</li>
+</ul>
+<h2>2.2 Project Scope</h2>
+<p>The application is designed as a console-based academic project running in memory without external database dependencies or a graphical interface. It focuses on clarity, modular structure, and clear demonstration of foundational data structures.</p>
+<h1>3. System Features &amp; Functional Requirements</h1>
+<table class="data-table">
+  <thead><tr><th>Feature</th><th>Description</th><th>Expected Behavior</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Add New Student Record</strong></td><td>Adds a student with roll number, name, and grade after validating non-empty fields and checking for duplicate roll numbers.</td><td>Stores the record at the end of the list and displays its index, or shows an error message on invalid/duplicate input.</td></tr>
+    <tr><td><strong>Display All Student Records</strong></td><td>Traverses all stored records and prints them in a structured table with their current index.</td><td>Displays each student's index, roll number, name, and grade plus total count, or notes that no records exist.</td></tr>
+    <tr><td><strong>Search Student by Roll Number</strong></td><td>Performs a linear search across stored records using a normalized (uppercase, trimmed) roll number.</td><td>Prints student details and index if found, or displays a not-found message if absent.</td></tr>
+    <tr><td><strong>Delete Student by Roll Number</strong></td><td>Finds the target student via linear search, removes the record from the list, and updates index tracking.</td><td>Deletes the record and confirms removal with its index, or reports that the roll number was not found.</td></tr>
+    <tr><td><strong>Text-Based Menu Interface</strong></td><td>Provides options 1 through 5 in a loop for interactive console navigation.</td><td>Executes the chosen action, handles invalid menu choices, and exits cleanly on option 5.</td></tr>
+  </tbody>
+</table>
+<h1>4. Data Structures &amp; Algorithm Design</h1>
+<h2>4.1 Student Model</h2>
+<p>Each student entry is represented by a <code>Student</code> class storing <code>roll_number</code>, <code>name</code>, and <code>grade</code>. Roll numbers and grades are trimmed and converted to uppercase upon creation so lookups and duplicate checks remain consistent regardless of casing or extra spaces.</p>
+<h2>4.2 Dynamic Array / List Storage</h2>
+<p>The <code>StudentRecordManager</code> class holds student objects in <code>self.records</code> (a Python <code>list</code> functioning as a dynamic array). New records are appended sequentially, preserving insertion order and supporting zero-based positional indexing.</p>
+<h2>4.3 Linear Search Algorithm</h2>
+<p>Both searching and deletion rely on <code>linear_search_index(roll_number)</code> to scan <code>self.records</code> sequentially from index <code>0</code> to <code>len(self.records) - 1</code>:</p>
+<ol>
+  <li>Normalize the search key by stripping whitespace and uppercasing.</li>
+  <li>Iterate through each index <code>i</code> in <code>self.records</code> and compare <code>self.records[i].roll_number</code> with the target.</li>
+  <li>Return index <code>i</code> immediately when a match is found.</li>
+  <li>Return <code>-1</code> if no matching roll number exists in the list.</li>
+</ol>
+<h2>4.4 Simple Indexing &amp; Index Maintenance</h2>
+<p>In addition to zero-based list indices displayed during listing, search, and deletion, <code>StudentRecordManager</code> maintains <code>self.index_map</code> (a dictionary mapping each roll number to its current index in <code>self.records</code>). Whenever a record is removed via <code>pop(idx)</code>, subsequent items shift left, so <code>_rebuild_index()</code> recalculates index mappings to keep them synchronized.</p>
+<h1>5. Complexity Analysis</h1>
+<p>Let <em>n</em> represent the number of student records stored in <code>self.records</code>.</p>
+<table class="data-table">
+  <thead><tr><th>Operation</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th><th>Auxiliary Space</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Linear Search (<code>linear_search_index</code>)</strong></td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+    <tr><td><strong>Add Student (<code>add_student</code>)</strong></td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+    <tr><td><strong>Display All Students (<code>display_all_students</code>)</strong></td><td>O(n)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+    <tr><td><strong>Search Student (<code>search_student</code>)</strong></td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+    <tr><td><strong>Delete Student (<code>delete_student</code>)</strong></td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(1)</td></tr>
+  </tbody>
+</table>
+<div class="note-box"><strong>Complexity Summary:</strong> Although list append is amortized O(1), <code>add_student</code> runs a linear scan first to reject duplicate roll numbers, resulting in O(n) worst-case time. Similarly, <code>delete_student</code> locates the item using linear search, removes it with <code>pop(idx)</code>, and rebuilds <code>index_map</code> in O(n) time. Total memory used by the stored records and index map is O(n).</div>
+<h1>6. Source Code</h1>
+<p>Below is the complete Python implementation in <code>student_record_management_system.py</code>.</p>
+<pre><code>
+"""
+Student Record Management System
+Course: Data Structures
+Institution: SMI University
+
+Implements a console-based Student Record Management System using:
+- Dynamic Array / List storage
+- Linear Search algorithm (for searching &amp; deleting)
+- Indexed / Dictionary lookup helper alongside list indexing
+"""
+
+from typing import List, Dict, Optional
+
+
+class Student:
+    """Represents a single student record."""
+
+    def __init__(self, roll_number: str, name: str, grade: str) -&gt; None:
+        self.roll_number: str = roll_number.strip().upper()
+        self.name: str = name.strip()
+        self.grade: str = grade.strip().upper()
+
+    def to_dict(self) -&gt; Dict[str, str]:
+        return {
+            "roll_number": self.roll_number,
+            "name": self.name,
+            "grade": self.grade,
+        }
+
+    def __str__(self) -&gt; str:
+        return f"Roll No: {self.roll_number:&lt;15} | Name: {self.name:&lt;25} | Grade: {self.grade:&lt;5}"
+
+
+class StudentRecordManager:
+    """
+    Manages student records using a List (dynamic array) as the primary
+    data structure, Linear Search for lookup/deletion, and an index map
+    to support fast index-based access.
+    """
+
+    def __init__(self) -&gt; None:
+        # Primary sequential storage (Array / Python List)
+        self.records: List[Student] = []
+        # Simple index mapping roll_number -&gt; current index in self.records
+        self.index_map: Dict[str, int] = {}
+
+    def _rebuild_index(self) -&gt; None:
+        """Rebuilds roll_number -&gt; list index mapping after mutations."""
+        self.index_map = {
+            student.roll_number: idx for idx, student in enumerate(self.records)
+        }
+
+    def linear_search_index(self, roll_number: str) -&gt; int:
+        """
+        Performs a Linear Search over self.records to find the index
+        of the student with the matching roll_number.
+        Returns the index (0-based) if found, or -1 if not found.
+        Time Complexity: O(n)
+        """
+        target = roll_number.strip().upper()
+        for i in range(len(self.records)):
+            if self.records[i].roll_number == target:
+                return i
+        return -1
+
+    def add_student(self, roll_number: str, name: str, grade: str) -&gt; bool:
+        """
+        Adds a new student record if the roll number does not already exist.
+        Returns True if added, False if duplicate roll number.
+        """
+        clean_roll = roll_number.strip().upper()
+        if not clean_roll or not name.strip() or not grade.strip():
+            print("\n[Error] Roll number, name, and grade cannot be empty.")
+            return False
+
+        if self.linear_search_index(clean_roll) != -1:
+            print(f"\n[Error] A student with Roll Number '{clean_roll}' already exists.")
+            return False
+
+        new_student = Student(clean_roll, name, grade)
+        self.records.append(new_student)
+        self.index_map[clean_roll] = len(self.records) - 1
+        print(f"\n[Success] Student '{new_student.name}' ({new_student.roll_number}) added at index {len(self.records) - 1}.")
+        return True
+
+    def display_all_students(self) -&gt; None:
+        """Displays all stored student records with their array index."""
+        if not self.records:
+            print("\n[Info] No student records found.")
+            return
+
+        print("\n" + "=" * 78)
+        print(f"{'Index':&lt;7} | {'Roll No':&lt;15} | {'Name':&lt;25} | {'Grade':&lt;5}")
+        print("=" * 78)
+        for idx, student in enumerate(self.records):
+            print(f"[{idx:&lt;4}] | {student.roll_number:&lt;15} | {student.name:&lt;25} | {student.grade:&lt;5}")
+        print("=" * 78)
+        print(f"Total Students: {len(self.records)}")
+
+    def search_student(self, roll_number: str) -&gt; Optional[Student]:
+        """
+        Searches for a student by roll number using Linear Search.
+        Also reports the record's index position.
+        """
+        idx = self.linear_search_index(roll_number)
+        if idx == -1:
+            print(f"\n[Not Found] No student found with Roll Number '{roll_number.strip().upper()}'.")
+            return None
+
+        student = self.records[idx]
+        print(f"\n[Found at Index {idx}]")
+        print("-" * 55)
+        print(f"Roll Number : {student.roll_number}")
+        print(f"Name        : {student.name}")
+        print(f"Grade       : {student.grade}")
+        print("-" * 55)
+        return student
+
+    def delete_student(self, roll_number: str) -&gt; bool:
+        """
+        Deletes a student record by roll number using Linear Search to locate
+        the element and list removal/pop to delete it.
+        """
+        idx = self.linear_search_index(roll_number)
+        if idx == -1:
+            print(f"\n[Error] Cannot delete. Roll Number '{roll_number.strip().upper()}' not found.")
+            return False
+
+        removed = self.records.pop(idx)
+        self._rebuild_index()
+        print(f"\n[Deleted] Removed student '{removed.name}' ({removed.roll_number}) from index {idx}.")
+        return True
+
+
+def print_menu() -&gt; None:
+    """Prints the console menu interface."""
+    print("\n========================================")
+    print("   STUDENT RECORD MANAGEMENT SYSTEM")
+    print("========================================")
+    print("1. Add New Student Record")
+    print("2. Display All Student Records")
+    print("3. Search Student by Roll Number")
+    print("4. Delete Student by Roll Number")
+    print("5. Exit")
+    print("========================================")
+
+
+def run_cli() -&gt; None:
+    """Runs the interactive menu-driven console application."""
+    manager = StudentRecordManager()
+
+    while True:
+        print_menu()
+        choice = input("Enter your choice (1-5): ").strip()
+
+        if choice == "1":
+            roll = input("Enter Roll Number (e.g., BSE-23F-215): ").strip()
+            name = input("Enter Student Name: ").strip()
+            grade = input("Enter Grade (e.g., A, B+, C): ").strip()
+            manager.add_student(roll, name, grade)
+
+        elif choice == "2":
+            manager.display_all_students()
+
+        elif choice == "3":
+            roll = input("Enter Roll Number to search: ").strip()
+            manager.search_student(roll)
+
+        elif choice == "4":
+            roll = input("Enter Roll Number to delete: ").strip()
+            manager.delete_student(roll)
+
+        elif choice == "5":
+            print("\nExiting Student Record Management System. Goodbye!")
+            break
+
+        else:
+            print("\n[Invalid Choice] Please enter a number between 1 and 5.")
+
+
+if __name__ == "__main__":
+    run_cli()
+
+</code></pre>
+<h1>7. Testing &amp; Verification</h1>
+<table class="data-table">
+  <thead><tr><th>Test Case</th><th>Scenario</th><th>Expected Outcome</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><strong>TC-01</strong></td><td>Add group member records: <code>BSE-23F-240</code> (Syed Arsalan), <code>BSE-23F-260</code> (Sameer Hussain), <code>BSE-23F-208</code> (Zeeshan)</td><td>Records added at indices 0, 1, and 2</td><td>Passed</td></tr>
+    <tr><td><strong>TC-02</strong></td><td>Attempt to add duplicate roll number <code>bse-23f-240</code></td><td>Rejected with duplicate roll-number error</td><td>Passed</td></tr>
+    <tr><td><strong>TC-03</strong></td><td>Attempt to add record with missing roll number, name, or grade</td><td>Rejected with validation error</td><td>Passed</td></tr>
+    <tr><td><strong>TC-04</strong></td><td>Display all student records</td><td>All stored records shown with index and count</td><td>Passed</td></tr>
+    <tr><td><strong>TC-05</strong></td><td>Search existing roll number <code>BSE-23F-260</code></td><td>Found at index 1 with full record details</td><td>Passed</td></tr>
+    <tr><td><strong>TC-06</strong></td><td>Search non-existent roll number <code>BSE-23F-999</code></td><td>Returns not-found message</td><td>Passed</td></tr>
+    <tr><td><strong>TC-07</strong></td><td>Delete roll number <code>BSE-23F-260</code></td><td>Record removed and index map updated</td><td>Passed</td></tr>
+  </tbody>
+</table>
+<h1>8. Conclusion &amp; Future Scope</h1>
+<p>The Student Record Management System provides a clear, practical implementation of dynamic list storage, simple indexing, and linear search for managing student records. It reinforces core data structures concepts such as sequential traversal, index tracking, element deletion, and time/space complexity analysis.</p>
+<p>Future enhancements can include file persistence (JSON or CSV) so records remain saved after closing the program, sorting support with binary search, or hash-based / tree-based indexing for larger datasets.</p>
+</body>
+</html>
